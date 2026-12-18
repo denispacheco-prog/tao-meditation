@@ -184,6 +184,8 @@ select {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
 }
 #session[hidden] { display: none; }
+#now-title { margin: 0 0 1.6rem; color: var(--label); font-size: 0.85rem; letter-spacing: 0.18em; text-transform: lowercase; transition: opacity 1.2s ease; }
+#session.quiet #now-title { opacity: 0; }
 .breath-wrap { width: 62vmin; height: 62vmin; display: flex; align-items: center; justify-content: center; }
 #circle {
   width: 100%; height: 100%; border-radius: 50%;
@@ -222,9 +224,6 @@ select {
   flex: none; width: 64px; height: 64px; padding: 0; display: grid; place-items: center;
   border-radius: 50%; color: var(--accent); background: var(--card);
 }
-.modes { display: flex; justify-content: center; align-items: center; gap: 0.7rem; color: var(--faint); }
-.modes button { min-height: 44px; padding: 0 0.3rem; color: var(--faint); letter-spacing: 0.08em; font-size: 0.9rem; transition: color 0.3s; }
-.modes button[aria-pressed="true"] { color: var(--ink); }
 
 /* ---------- closing passage ---------- */
 #passage {
@@ -252,7 +251,7 @@ select {
 @keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .verses p { animation: verse-in 1.6s ease forwards; } }
 
-/* ---------- journal, verse of the day, journey, timer, mood ---------- */
+/* ---------- journal, verse of the day, mood ---------- */
 header { margin-bottom: 1.6rem; }
 .header-right { display: flex; align-items: center; gap: 0.2rem; }
 .week { display: flex; gap: 5px; align-items: center; min-height: 44px; padding: 0 0.6rem; }
@@ -270,14 +269,7 @@ header { margin-bottom: 1.6rem; }
 .heart[aria-pressed="true"] path { fill: currentColor; }
 #passage .heart { margin-top: 0.6rem; opacity: 0; animation: verse-in 2s ease 3s forwards; }
 
-.card { aspect-ratio: 1.5; }
-.panel { flex: 1; display: flex; flex-direction: column; justify-content: center; }
-.panel[hidden] { display: none; }
-.journey-nav { display: flex; align-items: center; justify-content: space-between; text-align: center; }
 .arrow { width: 48px; height: 48px; font-size: 1.6rem; color: var(--muted); }
-#j-ch { margin: 0; font-size: 1.7rem; letter-spacing: 0.06em; }
-#j-sub { margin: 0.4rem 0 0; color: var(--muted); font-size: 0.85rem; font-style: italic; }
-#timer-panel .choices { margin: 0; }
 
 .month-head { display: flex; align-items: center; justify-content: space-between; }
 .month-head h2 { margin: 0; }
@@ -304,7 +296,6 @@ header { margin-bottom: 1.6rem; }
 }
 #mood .skip { color: var(--faint); }
 #session.reading > :not(#passage):not(#mood) { opacity: 0; pointer-events: none; transition: opacity 1.5s ease; }
-.modes { flex-wrap: wrap; row-gap: 0; }
 
 /* ---------- veils: the scene stays alive in the middle, calmer where text sits ----------
    Their own layer between the scene (z 0) and the content: veils painted inside the
@@ -319,7 +310,7 @@ body.in-session #veils .top { opacity: 0; }
 body.in-session #veils .bottom { opacity: 0.85; height: 45vh; }
 body.reading #veils .center { opacity: 1; }
 /* a soft halo in the background colour behind small text */
-.modes button, .dur, #session-name, #daily, .hint, #remaining, #label, .controls, #j-sub, .sub-label,
+.dur, #session-name, #daily, .hint, #now-title, #remaining, #label, .controls, .sub-label,
 .close-hint, .chapter, .verses p {
   text-shadow: 0 0 2px var(--veil), 0 0 8px var(--veil);
 }
@@ -329,14 +320,13 @@ body.reading #veils .center { opacity: 1; }
 .cards { flex: none; }
 #session-name { margin-top: 1rem; }
 .go { margin-top: auto; }
-/* an odd last card takes the whole row, laid out sideways */
-.cards > .card:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: auto; min-height: 84px; flex-direction: row; gap: 0.9rem; }
-/* the four modes on one line, evenly spread */
-.modes { flex-wrap: nowrap; justify-content: space-between; gap: 0; }
-.modes span { display: none; }
-.modes button { font-size: 0.88rem; letter-spacing: 0.04em; padding: 0 0.25rem; }
+/* twelve practices in three columns; surprise takes the first row, laid out sideways */
+.cards { grid-template-columns: repeat(3, 1fr); gap: 0.55rem; }
+.card { aspect-ratio: 1.25; gap: 0.35rem; border-radius: 16px; }
+.card svg { width: 26px; height: 26px; }
+.card span { font-size: 0.8rem; letter-spacing: 0.05em; }
+.card.surprise { grid-column: 1 / -1; aspect-ratio: auto; min-height: 56px; flex-direction: row; gap: 0.7rem; }
+.card.surprise span { font-size: 0.9rem; }
+#session-name { min-height: 2.8em; padding: 0 0.5rem; }
 .begin { border: 1px solid var(--accent-soft); }
-#durations.many small { display: none; }          /* six durations: the numbers alone */
-#durations.many .dur { font-size: 1rem; }
-#timer-panel .sub-label { text-align: center; }
 .hint { margin-top: 0.6rem; }

@@ -1,0 +1,52 @@
+{
+  "id": "after-squeeze",
+  "title": "Squeeze and Let Go",
+  "short": "squeeze",
+  "icon": "squeeze",
+  "technique": "progressive-relaxation",
+  "description": "Tighten each part of the body for a moment, then let it go. The contrast teaches the muscles to rest.",
+  "lang": "en",
+  "durations": [3, 4, 5],
+  "defaultDuration": 4,
+  "closing": "softness",
+  "steps": [
+    { "type": "bell", "strikes": 1 },
+    { "type": "pause", "seconds": 3 },
+    { "type": "speak", "pool": "after-intro" },
+    { "type": "pause", "seconds": 3 },
+
+    { "type": "speak", "text": "Sit or lie down. We'll tighten one part at a time, gently, then let it go. Never squeeze hard enough to cramp." },
+    { "type": "pause", "seconds": 3 },
+
+    { "type": "speak", "text": "Curl your toes and tighten your feet. Hold." },
+    { "type": "pause", "seconds": 4 },
+    { "type": "speak", "text": "And let go." },
+    { "type": "pause", "fill": 1 },
+
+    { "type": "speak", "text": "Press the legs together, the thighs firm. Hold." },
+    { "type": "pause", "seconds": 4 },
+    { "type": "speak", "text": "Release. Feel them grow heavy." },
+    { "type": "pause", "fill": 1 },
+
+    { "type": "speak", "text": "Make two fists, and tighten the arms. Hold." },
+    { "type": "pause", "seconds": 4 },
+    { "type": "speak", "text": "Open the hands. Let the arms fall." },
+    { "type": "pause", "fill": 1 },
+
+    { "type": "speak", "text": "Lift the shoulders up toward the ears. Hold them there." },
+    { "type": "pause", "seconds": 4 },
+    { "type": "speak", "text": "Drop them. All the way down." },
+    { "type": "pause", "fill": 1 },
+
+    { "type": "speak", "text": "Scrunch the whole face, eyes and jaw. Hold.", "minMinutes": 4 },
+    { "type": "pause", "seconds": 4, "minMinutes": 4 },
+    { "type": "speak", "text": "Let the face go smooth.", "minMinutes": 4 },
+    { "type": "pause", "fill": 1, "minMinutes": 4 },
+
+    { "type": "speak", "text": "Now the whole body at once. Tighten everything. Hold." },
+    { "type": "pause", "seconds": 4 },
+    { "type": "speak", "text": "And let it all go. Stay in the softness that's left." },
+    { "type": "pause", "fill": 3 },
+    { "type": "bell", "strikes": 2 }
+  ]
+}

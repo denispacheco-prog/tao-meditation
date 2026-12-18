@@ -1,0 +1,33 @@
+{
+  "id": "after-verse",
+  "title": "A Verse and Silence",
+  "short": "verse",
+  "icon": "enso",
+  "technique": "contemplation",
+  "description": "A few lines of the Tao Te Ching, read slowly, with silence around them. Without the book, silence only.",
+  "lang": "en",
+  "durations": [3, 4, 5],
+  "defaultDuration": 4,
+  "closing": "none",
+  "steps": [
+    { "type": "bell", "strikes": 1 },
+    { "type": "pause", "seconds": 3 },
+    { "type": "speak", "pool": "after-intro" },
+    { "type": "pause", "seconds": 3 },
+
+    { "type": "speak", "text": "Let the breath slow down. Listen to a few old words, without trying to understand them." },
+    { "type": "pause", "fill": 1 },
+
+    { "type": "tao", "theme": "stillness", "maxLines": 6, "lineGap": 2 },
+    { "type": "pause", "fill": 3 },
+
+    { "type": "speak", "text": "Once more.", "minMinutes": 4 },
+    { "type": "pause", "seconds": 2, "minMinutes": 4 },
+    { "type": "tao", "theme": "letting-go", "maxLines": 6, "lineGap": 2, "minMinutes": 4 },
+    { "type": "pause", "fill": 3, "minMinutes": 4 },
+
+    { "type": "speak", "text": "Let the words go back into the quiet." },
+    { "type": "pause", "fill": 1 },
+    { "type": "bell", "strikes": 2 }
+  ]
+}

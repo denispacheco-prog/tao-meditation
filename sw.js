@@ -1,16 +1,17 @@
 // Offline cache for the app shell. Bump VERSION when files change.
-const VERSION = 'v14';
+const VERSION = 'v15';
 // Kept across versions: the voice engine (vendor/, ~33 MB, versioned paths),
 // natural voice models and synthesized sentences (see js/neural.js).
 const KEEP = ['tao-engine', 'tao-voices', 'tao-speech'];
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
-  'js/app.js', 'js/scene.js', 'js/tao.js', 'js/journal.js', 'js/routines.js', 'js/player.js', 'js/speech.js', 'js/audio.js', 'js/ambience.js', 'js/store.js', 'js/epub.js', 'js/zip.js',
+  'js/app.js', 'js/scene.js', 'js/tao.js', 'js/journal.js', 'js/player.js', 'js/speech.js', 'js/audio.js', 'js/ambience.js', 'js/store.js', 'js/epub.js', 'js/zip.js',
   'js/neural.js', 'js/piper-worker.js', 'js/piper-core.js',
-  'sessions/index.json', 'sessions/breath-counting.json', 'sessions/square-breath.json',
-  'sessions/long-exhale.json', 'sessions/body-scan.json', 'sessions/sitting-quietly.json',
-  'sessions/after-heart.json', 'sessions/after-release.json', 'sessions/after-exhale.json',
-  'sessions/after-thanks.json', 'sessions/pools.json',
+  'sessions/index.json', 'sessions/pools.json', 'sessions/after-heart.json',
+  'sessions/after-exhale.json', 'sessions/after-even.json', 'sessions/after-square.json',
+  'sessions/after-release.json', 'sessions/after-squeeze.json', 'sessions/after-cool.json',
+  'sessions/after-count.json', 'sessions/after-sounds.json', 'sessions/after-kindness.json',
+  'sessions/after-thanks.json', 'sessions/after-verse.json',
   'icons/icon-192.png', 'icons/icon-512.png'
 ];
 

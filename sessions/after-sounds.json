@@ -1,0 +1,34 @@
+{
+  "id": "after-sounds",
+  "title": "Only Listen",
+  "short": "listen",
+  "icon": "ear",
+  "technique": "open-listening",
+  "description": "Let the sounds around you come and go, without naming or judging them. Works even in a noisy gym.",
+  "lang": "en",
+  "durations": [3, 4, 5],
+  "defaultDuration": 4,
+  "closing": "stillness",
+  "steps": [
+    { "type": "bell", "strikes": 1 },
+    { "type": "pause", "seconds": 3 },
+    { "type": "speak", "pool": "after-intro" },
+    { "type": "pause", "seconds": 3 },
+
+    { "type": "speak", "text": "Close your eyes, and turn your attention to the sounds around you." },
+    { "type": "pause", "fill": 1 },
+
+    { "type": "speak", "text": "The nearest sounds first. Your own breath. Your own heartbeat, maybe." },
+    { "type": "pause", "fill": 2 },
+
+    { "type": "speak", "text": "Now the sounds of the room. Voices, weights, music. Let them come to you. No need to like them or dislike them." },
+    { "type": "pause", "fill": 2 },
+
+    { "type": "speak", "text": "Then the farthest sounds you can hear. Out beyond the walls." },
+    { "type": "pause", "fill": 2 },
+
+    { "type": "speak", "text": "Notice the silence underneath all of them. Every sound rises from it, and goes back into it." },
+    { "type": "pause", "fill": 3 },
+    { "type": "bell", "strikes": 2 }
+  ]
+}

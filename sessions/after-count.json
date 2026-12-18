@@ -1,0 +1,31 @@
+{
+  "id": "after-count",
+  "title": "Ten Breaths",
+  "short": "count",
+  "icon": "dots",
+  "technique": "breath-counting",
+  "description": "Count each breath out, from one to ten, and start again. A simple way to gather a scattered mind.",
+  "lang": "en",
+  "durations": [3, 4, 5],
+  "defaultDuration": 4,
+  "closing": "stillness",
+  "steps": [
+    { "type": "bell", "strikes": 1 },
+    { "type": "pause", "seconds": 3 },
+    { "type": "speak", "pool": "after-intro" },
+    { "type": "pause", "seconds": 3 },
+
+    { "type": "speak", "text": "Let the breath slow down on its own. Then count each breath out. One, two, up to ten, and start again. I'll count the first round with you." },
+    { "type": "pause", "seconds": 2 },
+    {
+      "type": "breath",
+      "pattern": { "inhale": 4, "exhale": 6 },
+      "count": { "to": 10, "voiced": "first-round" },
+      "fill": 6
+    },
+
+    { "type": "speak", "text": "If you lost the count, that's fine. Losing it, and coming back, is the whole practice." },
+    { "type": "pause", "fill": 1 },
+    { "type": "bell", "strikes": 2 }
+  ]
+}

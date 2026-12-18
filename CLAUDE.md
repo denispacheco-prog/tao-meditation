@@ -1,14 +1,18 @@
 # Tao Meditation
 
-PWA pessoal de meditação guiada (em inglês) com trechos do Tao Te Ching na
-tradução de Stephen Mitchell, publicado no GitHub Pages
+PWA pessoal de meditação guiada (em inglês) para depois do treino na academia:
+sessões curtas (3 a 5 min) de tipos variados, com trechos do Tao Te Ching na
+versão de Ursula K. Le Guin, publicado no GitHub Pages
 (https://denispacheco-prog.github.io/tao-meditation/). HTML + CSS + JS puro,
 sem framework, sem dependências e sem etapa de build. Estrutura e formato dos
 roteiros estão no `README.md`.
 
 ## Regras
 
-- **O livro nunca entra no repositório (público).** A tradução de Mitchell tem
+- **Só pós-treino.** O dono usa o app apenas depois da academia, sem tempo
+  para sessões longas. Em 18/12/2026 saíram os modos practice, journey e
+  timer; sessão nova deve caber em 3 a 5 min.
+- **O livro nunca entra no repositório (público).** A versão de Le Guin tem
   direitos autorais: o app lê o EPUB no aparelho e guarda os capítulos no
   IndexedDB. Nada de `.epub`, nem trechos do livro copiados para o código, os
   roteiros ou os testes. O `.gitignore` bloqueia `*.epub`; não o afrouxe.

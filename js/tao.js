@@ -25,6 +25,10 @@ export function rememberChapters(chapters) {
   try { localStorage.setItem(RECENT_KEY, JSON.stringify(recent)); } catch (e) { /* ignore */ }
 }
 
+// In Le Guin's version a sentence can run on into the next stanza ("to lead and not to rule:").
+// A stanza shown alone must end where its sentence does.
+const complete = lines => !/[:;,—–-]$/.test(lines[lines.length - 1]);
+
 function shuffle(list) {
   const a = [...list];
   for (let i = a.length - 1; i > 0; i--) {
@@ -47,7 +51,7 @@ export async function pickPassage(theme, { maxLines = 8, exclude = [], getChapte
     const ch = await getChapter(n).catch(() => null);
     if (!ch || !ch.stanzas?.length) continue;
     const all = ch.stanzas.flat();
-    const options = ch.stanzas.filter(s => s.length >= 2 && s.length <= maxLines);
+    const options = ch.stanzas.filter(s => s.length >= 2 && s.length <= maxLines && complete(s));
     if (all.length <= maxLines) options.push(all);          // the whole chapter is short enough
     if (!options.length) continue;
     return { chapter: n, lines: options[Math.floor(Math.random() * options.length)] };
@@ -62,7 +66,7 @@ export async function dailyVerse(day, getChapter) {
     const n = ((day * 29 + k * 7) % 81 + 81) % 81 + 1;
     const ch = await getChapter(n).catch(() => null);
     if (!ch) { if (k === 0) return null; continue; }
-    const options = (ch.stanzas || []).filter(st => st.length >= 2 && st.length <= 4);
+    const options = (ch.stanzas || []).filter(st => st.length >= 2 && st.length <= 4 && complete(st));
     if (options.length) return { chapter: n, lines: options[((day % options.length) + options.length) % options.length] };
   }
   return null;

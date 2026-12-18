@@ -1,0 +1,38 @@
+{
+  "id": "after-even",
+  "title": "Even Breath",
+  "short": "even",
+  "icon": "tide",
+  "technique": "coherent-breathing",
+  "description": "Breathing in and out for the same slow count, about five breaths a minute. Brings the body back into balance.",
+  "lang": "en",
+  "durations": [3, 4, 5],
+  "defaultDuration": 4,
+  "closing": "nature",
+  "steps": [
+    { "type": "bell", "strikes": 1 },
+    { "type": "pause", "seconds": 3 },
+    { "type": "speak", "pool": "after-intro" },
+    { "type": "pause", "seconds": 3 },
+
+    { "type": "speak", "text": "Let the breath find an even rhythm. As long on the way in as on the way out, like a slow tide." },
+    { "type": "pause", "seconds": 2 },
+    {
+      "type": "breath",
+      "pattern": { "inhale": 5.5, "exhale": 5.5 },
+      "cues": 2,
+      "fill": 2
+    },
+
+    { "type": "speak", "text": "Keep the tide going on your own. No effort. Only the rise and the fall." },
+    {
+      "type": "breath",
+      "pattern": { "inhale": 5.5, "exhale": 5.5 },
+      "fill": 6
+    },
+
+    { "type": "speak", "text": "Let the breath go back to its own pace." },
+    { "type": "pause", "fill": 1 },
+    { "type": "bell", "strikes": 2 }
+  ]
+}

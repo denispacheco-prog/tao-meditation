@@ -1,0 +1,41 @@
+{
+  "id": "after-square",
+  "title": "Square Breath",
+  "short": "square",
+  "icon": "square",
+  "technique": "box-breathing",
+  "description": "In, hold, out, hold, four counts each. Steadies the mind once the heart has slowed a little.",
+  "lang": "en",
+  "durations": [3, 4, 5],
+  "defaultDuration": 4,
+  "closing": "stillness",
+  "steps": [
+    { "type": "bell", "strikes": 1 },
+    { "type": "pause", "seconds": 3 },
+    { "type": "speak", "pool": "after-intro" },
+    { "type": "pause", "seconds": 3 },
+
+    { "type": "speak", "text": "Take a few easy breaths first. Let the panting settle." },
+    { "type": "pause", "fill": 1 },
+
+    { "type": "speak", "text": "Now we'll breathe in a square. In for four. Hold for four. Out for four. Hold for four. If a hold feels tight, make it shorter." },
+    { "type": "pause", "seconds": 2 },
+    {
+      "type": "breath",
+      "pattern": { "inhale": 4, "hold": 4, "exhale": 4, "holdOut": 4 },
+      "cues": 2,
+      "fill": 2
+    },
+
+    { "type": "speak", "text": "Continue on your own. Four sides, all the same." },
+    {
+      "type": "breath",
+      "pattern": { "inhale": 4, "hold": 4, "exhale": 4, "holdOut": 4 },
+      "fill": 5
+    },
+
+    { "type": "speak", "text": "Let the square dissolve. Breathe as you like." },
+    { "type": "pause", "fill": 1 },
+    { "type": "bell", "strikes": 2 }
+  ]
+}

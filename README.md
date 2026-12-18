@@ -1,6 +1,6 @@
 # Tao Meditation
 
-PWA pessoal de meditação guiada (em inglês) com trechos do Tao Te Ching na tradução de Stephen Mitchell.
+PWA pessoal de meditação guiada (em inglês) para depois do treino: 12 sessões curtas (3, 4 ou 5 min) de tipos variados (respiração, corpo, atenção, gentileza, verso do Tao), e um cartão **surprise** que sorteia uma sessão que não está entre as 4 últimas feitas. Os trechos do Tao Te Ching vêm da versão de Ursula K. Le Guin.
 
 **O livro nunca entra no repositório.** O app lê o EPUB que você carrega no próprio aparelho e guarda os capítulos no IndexedDB do navegador. O `.gitignore` bloqueia `*.epub`.
 
@@ -8,7 +8,7 @@ PWA pessoal de meditação guiada (em inglês) com trechos do Tao Te Ching na tr
 1. Suba esta pasta para um repositório no GitHub.
 2. Ative o GitHub Pages (Settings → Pages → branch `main`, pasta `/`).
 3. No Android, abra o link no Chrome → menu → *Instalar app*.
-4. No app, toque em **Load EPUB** e escolha o arquivo.
+4. No app, toque em **Load EPUB** (ou **Replace EPUB**) e escolha o EPUB da Le Guin (Shambhala, 1997). O importador lê o sumário (`toc.ncx`) e pega só os poemas: os comentários dela depois dos capítulos ficam de fora.
 
 ## Estrutura
 - `sessions/*.json`: roteiros (liste novos em `sessions/index.json`); `sessions/pools.json`: bancos de frases compartilhados (ex.: as intros do pós-treino)
@@ -16,14 +16,14 @@ PWA pessoal de meditação guiada (em inglês) com trechos do Tao Te Ching na tr
 - `js/speech.js`: voz do navegador (Web Speech API), ou a voz natural quando escolhida
 - `js/neural.js`, `js/piper-worker.js`, `js/piper-core.js`: as duas vozes (Jenny e Alan), Piper rodando no aparelho; o modelo é baixado uma vez do Hugging Face. O ajuste de cada voz (andamento, ritmo, tom, pausa, sala) fica em `NEURAL_VOICES`. Motor em `vendor/` (veja `vendor/README.md`)
 - `js/audio.js`: sino e sons de respiração (Web Audio API)
-- `js/routines.js`: sessões montadas na hora: a jornada pelos 81 capítulos (um capítulo inteiro por sessão) e o timer silencioso com sinos
-- `js/journal.js`: diário só no aparelho (localStorage): sessões, minutos, humor e versos guardados com ♡
+- `js/journal.js`: diário só no aparelho (localStorage): sessões, minutos, humor e versos guardados com ♡; também diz ao surprise quais sessões foram feitas por último
 - `js/epub.js`, `js/zip.js`: importação do EPUB sem dependências
 - `js/store.js`: IndexedDB e preferências
 
 ## Formato dos roteiros
 
-Campos do roteiro: `mode` (`practice`, padrão, ou `after` para o pós-treino), `short` (a palavra do cartão), `icon` (`dots`, `square`, `wave`, `body`, `enso`, `pulse`, `release`, `leaf`), `closing` (tema do trecho que aparece no fim; sem ele, um tema ao acaso).
+Campos do roteiro: `title`, `short` (a palavra do cartão), `description` (aparece embaixo dos cartões), `icon` (`dots`, `square`, `wave`, `tide`, `body`, `enso`, `pulse`, `release`, `leaf`, `squeeze`, `drop`, `ear`, `heart`; desenhos em `ICONS` no `js/app.js`), `durations` (sempre dentro de 3 a 5), `closing` (tema do trecho que aparece no fim; `none` para nenhum; sem ele, um tema ao acaso).
+
 | tipo | campos |
 |---|---|
 | `speak` | `text`, **ou** `variants` (lista), **ou** `pool` (nome em `pools.json`): com lista, uma frase por dia, girando pela semana |
@@ -32,7 +32,7 @@ Campos do roteiro: `mode` (`practice`, padrão, ou `after` para o pós-treino), 
 | `tao` | `theme` (stillness / softness / letting-go / nature) e `maxLines`, **ou** `chapter` + `stanzas` fixos; `lineGap` (s entre versos) |
 | `breath` | `pattern` `{inhale, inhale2?, hold?, exhale, holdOut?}` (`inhale2`: segunda inspiração curta, o suspiro fisiológico), `count` `{to, voiced: none/first-round/all}`, `cues` (nº de respirações com "In/Hold/Out" falado), `seconds` **ou** `fill` |
 
-Qualquer passo aceita `minMinutes` / `maxMinutes`: ele só entra quando a duração escolhida está nesse intervalo. Assim o mesmo roteiro serve de 3 a 20 min.
+Qualquer passo aceita `minMinutes` / `maxMinutes`: ele só entra quando a duração escolhida está nesse intervalo. Assim o mesmo roteiro serve de 3 a 5 min.
 
 Os passos com `fill` dividem o tempo que sobra até a duração escolhida, em proporção aos pesos.
 

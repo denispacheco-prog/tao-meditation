@@ -46,6 +46,16 @@ export function lastDays(n = 7) {
   return out;
 }
 
+// The ids of the last sessions done, newest first, without repeats.
+export function recentIds(n) {
+  const out = [];
+  const list = load().sessions;
+  for (let i = list.length - 1; i >= 0 && out.length < n; i--) {
+    if (list[i].id && !out.includes(list[i].id)) out.push(list[i].id);
+  }
+  return out;
+}
+
 function minutesByDay() {
   const per = {};
   for (const s of load().sessions) per[s.d] = (per[s.d] || 0) + s.m;

@@ -1,0 +1,40 @@
+{
+  "id": "after-cool",
+  "title": "Cool Water",
+  "short": "cool",
+  "icon": "drop",
+  "technique": "visualization",
+  "description": "Imagine cool water flowing down from the head to the feet, taking the heat of the effort with it.",
+  "lang": "en",
+  "durations": [3, 4, 5],
+  "defaultDuration": 4,
+  "closing": "nature",
+  "steps": [
+    { "type": "bell", "strikes": 1 },
+    { "type": "pause", "seconds": 3 },
+    { "type": "speak", "pool": "after-intro" },
+    { "type": "pause", "seconds": 3 },
+
+    { "type": "speak", "text": "Close your eyes. Feel the heat the training left in the body." },
+    { "type": "pause", "fill": 1 },
+
+    { "type": "speak", "text": "Imagine cool, clear water poured slowly over the top of your head." },
+    { "type": "pause", "fill": 1 },
+
+    { "type": "speak", "text": "It runs over the forehead and the face. Down the back of the neck." },
+    { "type": "pause", "fill": 2 },
+
+    { "type": "speak", "text": "Over the shoulders and down the arms, out through the fingertips." },
+    { "type": "pause", "fill": 2 },
+
+    { "type": "speak", "text": "Down the chest and the back. The heart slows as the water passes." },
+    { "type": "pause", "fill": 2 },
+
+    { "type": "speak", "text": "Down the legs, to the feet, and into the ground. It takes the heat with it." },
+    { "type": "pause", "fill": 2 },
+
+    { "type": "speak", "text": "Rest in the coolness. Clear, and quiet, like still water." },
+    { "type": "pause", "fill": 2 },
+    { "type": "bell", "strikes": 2 }
+  ]
+}

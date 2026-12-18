@@ -1,0 +1,34 @@
+{
+  "id": "after-kindness",
+  "title": "Kindness",
+  "short": "kindness",
+  "icon": "heart",
+  "technique": "loving-kindness",
+  "description": "A few quiet wishes, for yourself and then for others. Softens what the effort hardened.",
+  "lang": "en",
+  "durations": [3, 4, 5],
+  "defaultDuration": 4,
+  "closing": "softness",
+  "steps": [
+    { "type": "bell", "strikes": 1 },
+    { "type": "pause", "seconds": 3 },
+    { "type": "speak", "pool": "after-intro" },
+    { "type": "pause", "seconds": 3 },
+
+    { "type": "speak", "text": "Rest a hand on your chest, if you like. Feel it rise and fall." },
+    { "type": "pause", "fill": 1 },
+
+    { "type": "speak", "text": "Silently, offer yourself a few wishes. May I be well. May I be at ease. May I rest when I need to." },
+    { "type": "pause", "fill": 2 },
+
+    { "type": "speak", "text": "Now think of someone you love. Send the same wishes to them. May you be well. May you be at ease." },
+    { "type": "pause", "fill": 2 },
+
+    { "type": "speak", "text": "Think of someone you saw today, even a stranger here. May you be well, too.", "minMinutes": 4 },
+    { "type": "pause", "fill": 2, "minMinutes": 4 },
+
+    { "type": "speak", "text": "And then let the wishes widen, to everyone, everywhere. May all beings be at ease." },
+    { "type": "pause", "fill": 2 },
+    { "type": "bell", "strikes": 2 }
+  ]
+}

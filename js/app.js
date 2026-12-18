@@ -7,8 +7,7 @@ import { Player } from './player.js';
 import { setScene, setBreath, setTheme, setGlow, SCENES } from './scene.js';
 import { pickPassage, rememberChapters, dailyVerse } from './tao.js';
 import { dayNumber } from './player.js';
-import { logSession, setMood, lastDays, monthSummary, savedVerses, isSaved, toggleSaved } from './journal.js';
-import { journeyScript, JOURNEY_DURATIONS, timerScript, TIMER_DURATIONS, TIMER_INTERVALS } from './routines.js';
+import { logSession, setMood, lastDays, monthSummary, savedVerses, isSaved, toggleSaved, recentIds } from './journal.js';
 import { getChapter } from './store.js';
 import { startAmbience, stopAmbience, setAmbienceVolume, duck, pauseAmbience } from './ambience.js';
 
@@ -16,9 +15,10 @@ const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const TEST_SPEED = Math.max(1, Number(params.get('fast')) || 1);   // e.g. ?fast=20 for testing
 
-let settings = { rate: 0.85, pitch: 1, voiceURI: '', minutes: {}, session: '', scene: 'water', ambience: 'nature', ambienceVolume: 0.5, music: 'vary', theme: 'day', shuffle: true, mode: 'practice', picked: {}, glow: 1, journey: { ch: 1, read: [] }, timerEvery: 5, ...loadSettings() };
-if (!settings.picked) settings.picked = {};
-if (!settings.journey || !Array.isArray(settings.journey.read)) settings.journey = { ch: 1, read: [] };
+let settings = { rate: 0.85, pitch: 1, voiceURI: '', minutes: {}, session: '', scene: 'water', ambience: 'nature', ambienceVolume: 0.5, music: 'vary', theme: 'day', shuffle: true, glow: 1, ...loadSettings() };
+// left over from the practice / journey / timer modes
+delete settings.mode; delete settings.picked; delete settings.journey; delete settings.timerEvery;
+if (!settings.minutes || typeof settings.minutes !== 'object') settings.minutes = {};
 let bookLoaded = false;
 let scripts = [];
 let pools = {};
@@ -238,30 +238,45 @@ for (const id of ['rate', 'pitch']) {
 }
 $('voice-test').addEventListener('click', preview);
 
-// ---------- home: modes ----------
-// practice and after training show cards; journey walks the 81 chapters; timer is silence with bells.
-const modeOf = s => s.mode || 'practice';
-const inMode = () => scripts.filter(s => modeOf(s) === settings.mode);
-const current = () => inMode().find(s => s.id === settings.picked[settings.mode]) ||
-  inMode().find(s => s.id === settings.session) || inMode()[0];
+// ---------- home: the after-training practices ----------
+// One card per session, and "surprise", which draws one not done lately.
+const SURPRISE = 'surprise';
+const SURPRISE_DURATIONS = [3, 4, 5];
+const RECENT_SKIP = 4;               // surprise avoids the last sessions done
 
 // Hand-drawn symbols for the practice cards.
 const ICONS = {
   dots: '<circle cx="16" cy="10" r="1.9" fill="currentColor"/><circle cx="10" cy="21" r="1.9" fill="currentColor"/><circle cx="22" cy="21" r="1.9" fill="currentColor"/>',
   square: '<rect x="8.5" y="8.5" width="15" height="15" rx="2"/>',
   wave: '<path d="M3 17c3.5-7 7-7 9.5 0s6 6.5 8.5 0 4.5-5 8-3"/>',
+  tide: '<path d="M4 13c4-4 8-4 12 0s8 4 12 0M4 21c4-4 8-4 12 0s8 4 12 0"/>',
   body: '<circle cx="16" cy="7.5" r="3"/><path d="M16 11.5v15M10 16.5c2.5 1.5 9.5 1.5 12 0"/>',
   enso: '<path d="M21.5 6.8a10 10 0 1 0 4 6.7"/>',
   pulse: '<path d="M3 17h6l2.5-6 4 12 3-8 2 2H29"/>',
   release: '<path d="M6 9c4-3 8 3 12 0s6-2 8 0M6 16h20M6 23c5 0 10 1 20 0"/>',
-  leaf: '<path d="M16 27C8 21 8 11 16 5c8 6 8 16 0 22z"/><path d="M16 27V13"/>'
+  leaf: '<path d="M16 27C8 21 8 11 16 5c8 6 8 16 0 22z"/><path d="M16 27V13"/>',
+  squeeze: '<path d="M4 16h7M8 12.5l3.5 3.5L8 19.5M28 16h-7M24 12.5L20.5 16l3.5 3.5"/><path d="M16 8v16"/>',
+  drop: '<path d="M16 5c-5 7-8 11-8 15a8 8 0 0 0 16 0c0-4-3-8-8-15z"/><path d="M12.5 20.5a3.5 3.5 0 0 0 3.5 3.5"/>',
+  ear: '<circle cx="9" cy="16" r="1.8" fill="currentColor"/><path d="M14 11a7 7 0 0 1 0 10M18.5 7.5a12 12 0 0 1 0 17M23 4.5a16 16 0 0 1 0 23"/>',
+  heart: '<path d="M16 26s-10-6-10-13.5A5.5 5.5 0 0 1 16 9a5.5 5.5 0 0 1 10 3.5C26 20 16 26 16 26z"/>',
+  spark: '<path d="M16 4v6M16 22v6M4 16h6M22 16h6M7.5 7.5l4 4M20.5 20.5l4 4M24.5 7.5l-4 4M11.5 20.5l-4 4"/>'
 };
 const icon = name => `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.enso}</svg>`;
 const chosenMinutes = s => {
   const m = settings.minutes[s.id];
   return s.durations.includes(m) ? m : s.defaultDuration;
 };
-const pickedFrom = (list, value, fallback) => (list.includes(value) ? value : fallback);
+const surpriseMinutes = () =>
+  SURPRISE_DURATIONS.includes(settings.minutes[SURPRISE]) ? settings.minutes[SURPRISE] : 4;
+const selected = () => scripts.find(s => s.id === settings.session) || null;   // null: surprise
+
+// A session not among the last ones done (all of them, if every one was recent).
+function drawSession() {
+  const recent = recentIds(RECENT_SKIP);
+  const fresh = scripts.filter(s => !recent.includes(s.id));
+  const pool = fresh.length ? fresh : scripts;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
 
 async function loadSessions() {
   const files = await fetch('sessions/index.json').then(r => r.json());
@@ -271,81 +286,29 @@ async function loadSessions() {
 }
 
 function renderHome() {
-  const mode = settings.mode;
-  const cards = mode === 'practice' || mode === 'after';
-  $('sessions').hidden = !cards;
-  $('journey-panel').hidden = mode !== 'journey';
-  $('timer-panel').hidden = mode !== 'timer';
-  document.querySelectorAll('.modes button').forEach(b =>
-    b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
-  if (cards) renderCards();
-  else if (mode === 'journey') renderJourney();
-  else renderTimer();
-}
-
-function renderCards() {
-  const sel = current();
+  const sel = selected();
   const list = $('sessions');
   list.innerHTML = '';
-  for (const s of inMode()) {
+  const card = (id, iconName, label, title) => {
     const b = document.createElement('button');
-    b.className = 'card';
-    b.setAttribute('aria-pressed', String(s === sel));
-    b.setAttribute('aria-label', s.title);
-    b.innerHTML = icon(s.icon) + '<span></span>';
-    b.querySelector('span').textContent = s.short || s.title;
-    b.addEventListener('click', () => {
-      settings.picked[settings.mode] = s.id; saveSettings(settings); renderHome();
-    });
+    b.className = 'card' + (id === SURPRISE ? ' surprise' : '');
+    b.setAttribute('aria-pressed', String(sel ? sel.id === id : id === SURPRISE));
+    b.setAttribute('aria-label', title);
+    b.innerHTML = icon(iconName) + '<span></span>';
+    b.querySelector('span').textContent = label;
+    b.addEventListener('click', () => { settings.session = id; saveSettings(settings); renderHome(); });
     list.appendChild(b);
-  }
-  $('session-name').textContent = sel ? sel.title : '';
+  };
+  card(SURPRISE, 'spark', 'surprise', 'Surprise me');
+  for (const s of scripts) card(s.id, s.icon, s.short || s.title, s.title);
+
+  $('session-name').textContent = sel ? sel.description || sel.title : 'One you haven’t done lately';
   if (sel) renderDurations(sel.durations, chosenMinutes(sel), m => { settings.minutes[sel.id] = m; });
+  else renderDurations(SURPRISE_DURATIONS, surpriseMinutes(), m => { settings.minutes[SURPRISE] = m; });
 }
-
-function renderJourney() {
-  const j = settings.journey;
-  $('j-ch').textContent = `Chapter ${j.ch}`;
-  $('j-sub').textContent = bookLoaded
-    ? `${j.read.length} of 81 read${j.read.includes(j.ch) ? ' · read before' : ''}`
-    : 'load the book (⚙) to begin';
-  $('session-name').textContent = '';
-  renderDurations(JOURNEY_DURATIONS, pickedFrom(JOURNEY_DURATIONS, settings.minutes.journey, 5),
-    m => { settings.minutes.journey = m; });
-}
-$('j-prev').addEventListener('click', () => { settings.journey.ch = (settings.journey.ch + 79) % 81 + 1; saveSettings(settings); renderJourney(); });
-$('j-next').addEventListener('click', () => { settings.journey.ch = settings.journey.ch % 81 + 1; saveSettings(settings); renderJourney(); });
-
-// After a chapter is read to the end: mark it, and move on to the next unread one.
-function chapterRead(ch) {
-  const j = settings.journey;
-  if (!j.read.includes(ch)) j.read.push(ch);
-  let next = ch % 81 + 1;
-  for (let k = 0; k < 81 && j.read.includes(next) && j.read.length < 81; k++) next = next % 81 + 1;
-  j.ch = next;
-  saveSettings(settings);
-}
-
-function renderTimer() {
-  const every = pickedFrom(TIMER_INTERVALS, settings.timerEvery, 5);
-  const box = $('interval-choice');
-  box.innerHTML = TIMER_INTERVALS.map(i =>
-    `<button type="button" data-every="${i}" aria-pressed="${i === every}">${i ? i + ' min' : 'none'}</button>`).join('');
-  box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
-    settings.timerEvery = Number(b.dataset.every); saveSettings(settings); renderTimer();
-  }));
-  $('session-name').textContent = every ? `Silence, with a bell every ${every} minutes` : 'Silence, with a bell at the start and the end';
-  renderDurations(TIMER_DURATIONS, pickedFrom(TIMER_DURATIONS, settings.minutes.timer, 10),
-    m => { settings.minutes.timer = m; });
-}
-
-document.querySelectorAll('.modes button').forEach(b => b.addEventListener('click', () => {
-  settings.mode = b.dataset.mode; saveSettings(settings); renderHome();
-}));
 
 function renderDurations(list, chosen, onPick) {
   const box = $('durations');
-  box.classList.toggle('many', list.length > 5);
   box.innerHTML = list.map(m =>
     `<button class="dur" data-min="${m}" aria-pressed="${m === chosen}" aria-label="${m} minutes">${m}<small>min</small></button>`).join('');
   box.querySelectorAll('.dur').forEach(b => b.addEventListener('click', () => {
@@ -356,18 +319,11 @@ function renderDurations(list, chosen, onPick) {
 }
 
 $('begin').addEventListener('click', () => {
-  const mode = settings.mode;
-  if (mode === 'journey') {
-    if (!bookLoaded) { openDialog(sheet); return; }
-    const ch = settings.journey.ch;
-    start(journeyScript(ch), pickedFrom(JOURNEY_DURATIONS, settings.minutes.journey, 5), () => chapterRead(ch));
-  } else if (mode === 'timer') {
-    const m = pickedFrom(TIMER_DURATIONS, settings.minutes.timer, 10);
-    start(timerScript(m, pickedFrom(TIMER_INTERVALS, settings.timerEvery, 5)), m);
-  } else {
-    const s = current();
-    if (s) start(s, chosenMinutes(s));
-  }
+  if (!scripts.length) return;
+  const sel = selected();
+  if (sel) { start(sel, chosenMinutes(sel)); return; }
+  const s = drawSession();
+  start(s, s.durations.includes(surpriseMinutes()) ? surpriseMinutes() : s.defaultDuration);
 });
 
 // ---------- verse of the day ----------
@@ -496,7 +452,7 @@ document.addEventListener('visibilitychange', () => {
   if (player && document.visibilityState === 'visible') lockScreenOn();
 });
 
-async function start(script, minutes, onFinish = null) {
+async function start(script, minutes) {
   initAudio();                       // must happen inside the tap
   stopSpeech();
   stopPreview();
@@ -505,6 +461,7 @@ async function start(script, minutes, onFinish = null) {
   $('home').hidden = true;
   $('session').hidden = false;
   $('label').textContent = '';
+  $('now-title').textContent = script.title;
   document.body.classList.add('in-session');
   wake();
   await lockScreenOn();
@@ -520,7 +477,6 @@ async function start(script, minutes, onFinish = null) {
       await new Promise(r => setTimeout(r, 2500 / TEST_SPEED));
       if (script.closing !== 'none') await showPassage(script, player.chapters);
       if (entry !== null) await askMood(entry);
-      if (onFinish) onFinish();
     }
     end();
     renderWeek();
